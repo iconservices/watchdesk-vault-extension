@@ -1,0 +1,21 @@
+<popup-page>
+  <popup-header slot="header" pageTitle="{{ 'about' | i18n }}" showBackButton>
+    <ng-container slot="end">
+      <app-pop-out></app-pop-out>
+    </ng-container>
+  </popup-header>
+
+  <!-- WatchDesk: help, web vault and store-rating links removed. -->
+  <bit-item-group>
+    <bit-item>
+      <button type="button" bit-item-content (click)="troubleshoot()">
+        {{ "troubleshooting" | i18n }}
+      </button>
+    </bit-item>
+    <bit-item>
+      <button type="button" bit-item-content (click)="about()">
+        {{ "aboutBitwarden" | i18n }}
+      </button>
+    </bit-item>
+  </bit-item-group>
+</popup-page>

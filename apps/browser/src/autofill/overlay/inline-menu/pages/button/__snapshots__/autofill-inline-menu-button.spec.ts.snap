@@ -1,0 +1,99 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`AutofillInlineMenuButton initAutofillInlineMenuButton creates the button element with the locked icon when the user's auth status is not Unlocked 1`] = `
+<button
+  aria-label="toggleBitwardenVaultOverlay"
+  class="inline-menu-button"
+  tabindex="-1"
+  type="button"
+>
+  <svg
+    aria-hidden="true"
+    class="inline-menu-button-svg-icon logo-locked-icon"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g
+      clip-path="url(#a)"
+    >
+      <g
+        transform="scale(.0273)"
+      >
+        <rect
+          fill="#021D49"
+          height="512"
+          rx="110"
+          width="512"
+        />
+        <path
+          d="M248 244 156 413h56l63-117zM452 137 302 413h56l94-173zM455 96l-74 34-88 166 27 50z"
+          fill="#fff"
+        />
+        <path
+          d="M271 166h-56l-77 143-26-45H56l82 149zM283 311l-26 52 28 50 26-51zM283 178l-27 49 28 51 27-50z"
+          fill="#93D500"
+        />
+      </g>
+      <circle
+        cx="12.889"
+        cy="12.889"
+        fill="#F8F9FA"
+        r="4.889"
+      />
+      <path
+        d="M11.26 11.717h2.37v-.848c0-.313-.116-.58-.348-.8a1.17 1.17 0 0 0-.838-.332c-.327 0-.606.11-.838.332a1.066 1.066 0 0 0-.347.8v.848Zm3.851.424v2.546a.4.4 0 0 1-.13.3.44.44 0 0 1-.314.124h-4.445a.44.44 0 0 1-.315-.124.4.4 0 0 1-.13-.3V12.14a.4.4 0 0 1 .13-.3.44.44 0 0 1 .315-.124h.148v-.848c0-.542.204-1.008.612-1.397a2.044 2.044 0 0 1 1.462-.583c.568 0 1.056.194 1.463.583.408.39.611.855.611 1.397v.848h.149a.44.44 0 0 1 .315.124.4.4 0 0 1 .13.3Z"
+        fill="#555"
+      />
+    </g>
+    <defs>
+      <clippath
+        id="a"
+      >
+        <rect
+          fill="#fff"
+          height="16"
+          rx="2"
+          width="16"
+        />
+      </clippath>
+    </defs>
+  </svg>
+</button>
+`;
+
+exports[`AutofillInlineMenuButton initAutofillInlineMenuButton creates the button element with the normal icon when the user's auth status is Unlocked  1`] = `
+<button
+  aria-label="toggleBitwardenVaultOverlay"
+  class="inline-menu-button"
+  tabindex="-1"
+  type="button"
+>
+  <svg
+    aria-hidden="true"
+    class="inline-menu-button-svg-icon logo-icon"
+    fill="none"
+    height="14"
+    viewBox="0 0 512 512"
+    width="14"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <rect
+      fill="#021D49"
+      height="512"
+      rx="110"
+      width="512"
+    />
+    <path
+      d="M248 244 156 413h56l63-117zM452 137 302 413h56l94-173zM455 96l-74 34-88 166 27 50z"
+      fill="#fff"
+    />
+    <path
+      d="M271 166h-56l-77 143-26-45H56l82 149zM283 311l-26 52 28 50 26-51zM283 178l-27 49 28 51 27-50z"
+      fill="#93D500"
+    />
+  </svg>
+</button>
+`;
