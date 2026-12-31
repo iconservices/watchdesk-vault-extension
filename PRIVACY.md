@@ -8,8 +8,8 @@ WatchDesk Vault is provided by ICON Solutions Ltd for its staff.
 
 **Other services.** If you check whether a password has leaked, the first five characters of its hash are sent to api.pwnedpasswords.com, never the password. If you set up an email alias service, the extension contacts the service you chose.
 
-**What we do not do.** We do not sell your data, show advertising or use your data for anything other than running the vault. [ICON to confirm]
+**What we do not do.** We do not sell your data, show advertising or use your data for anything other than running the vault.
 
-**How long we keep it.** [Server log and account retention, and how to ask for deletion]
+**How long we keep it.** We keep your vault for as long as your account is active. [Server log retention]
 
 **Contact.** [Email address]
