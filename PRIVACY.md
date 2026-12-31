@@ -10,6 +10,6 @@ WatchDesk Vault is provided by ICON Solutions Ltd for its staff.
 
 **What we do not do.** We do not sell your data, show advertising or use your data for anything other than running the vault.
 
-**How long we keep it.** We keep your vault for as long as your account is active. [Server log retention]
+**How long we keep it.** We keep your vault for as long as your account is active. Server logs are kept for one year.
 
-**Contact.** [Email address]
+**Contact.** support@iconservices.biz
