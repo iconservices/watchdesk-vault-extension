@@ -7,6 +7,7 @@ import { PasswordManagerLogo } from "@bitwarden/assets/svg";
 import { DeviceType } from "@bitwarden/common/enums";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
+import { MessagingService } from "@bitwarden/common/platform/abstractions/messaging.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import { DialogService, LayoutComponent, NavigationModule } from "@bitwarden/components";
 import { SendPolicyService } from "@bitwarden/send-ui";
@@ -20,6 +21,7 @@ import { ImportDesktopComponent } from "../tools/import/import-desktop.component
 import { SendFiltersNavComponent } from "../tools/send/send-filters-nav.component";
 
 import { DesktopSideNavComponent } from "./desktop-side-nav.component";
+import { SharedFoldersNavComponent } from "./shared-folders-nav.component";
 
 // FIXME(https://bitwarden.atlassian.net/browse/CL-764): Migrate to OnPush
 // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
@@ -35,6 +37,7 @@ import { DesktopSideNavComponent } from "./desktop-side-nav.component";
     SendFiltersNavComponent,
     VaultNavSectionComponent,
     VaultManageNavComponent,
+    SharedFoldersNavComponent,
   ],
   templateUrl: "./desktop-layout.component.html",
 })
@@ -44,6 +47,7 @@ export class DesktopLayoutComponent {
   private configService = inject(ConfigService);
   private platformUtilsService = inject(PlatformUtilsService);
   private router = inject(Router);
+  private messagingService = inject(MessagingService);
 
   protected readonly logo = PasswordManagerLogo;
 
@@ -75,6 +79,14 @@ export class DesktopLayoutComponent {
       return;
     }
     this.dialogService.open(ImportDesktopComponent);
+  }
+
+  protected openSettings() {
+    this.messagingService.send("openSettings");
+  }
+
+  protected lockVault() {
+    this.messagingService.send("lockVault");
   }
 
   protected openExport() {

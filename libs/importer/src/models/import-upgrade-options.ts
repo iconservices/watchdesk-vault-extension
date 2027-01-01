@@ -14,14 +14,14 @@ const bitwardenExportHelp = "https://bitwarden.com/help/export-your-data/";
 export const importUpgradeOptionsById = deepFreeze({
   ...importOptionsById,
   bitwarden: {
-    name: "WatchDesk Vault",
+    name: "WATCHDESK Vault",
     featuredImporter: false,
     isBrowser: false,
     acceptedFileTypes: ["csv", "json"],
     pasteFormats: ["csv", "json"],
     hasDirectImporter: false,
     loaders: [Loader.file],
-    sourceName: "WatchDesk Vault",
+    sourceName: "WATCHDESK Vault",
     instructionLink: bitwardenExportHelp,
   },
   dashlane: {

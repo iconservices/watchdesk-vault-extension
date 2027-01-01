@@ -11,6 +11,7 @@
 <div class="tw-px-8 tw-pb-6 tw-flex tw-flex-col tw-flex-1 tw-min-h-0">
   <vault-items-table
     [ciphers]="ciphers()"
+    [hiddenColumns]="hiddenColumns()"
     [folders]="folders()"
     [collections]="collections()"
     [organizations]="organizations()"
@@ -45,6 +46,7 @@
     @if (showAddCipherBtn()) {
       <div slot="toolbar" class="tw-flex tw-items-center tw-gap-3">
         <button
+          [class.tw-hidden]="narrow()"
           id="vault-list-table_button_import"
           type="button"
           bitButton

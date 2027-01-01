@@ -1,0 +1,48 @@
+/*
+ * WATCHDESK Vault, Windows app only. Loaded after tw-theme.css, so these values win over the
+ * shared theme without changing the browser extension.
+ */
+:root {
+  /* Side nav on the brand navy rather than near-black. */
+  --color-nav-bg-brand: var(--color-brand-900);
+  --color-nav-bg-brand-soft: var(--color-brand-700);
+  --color-nav-bg-brand-hover: rgba(var(--color-brand-700-rgb), 0.55);
+  --color-nav-fg-heading: var(--color-brand-300);
+
+  /* An organisation's tile and avatars in the brand family rather than red and purple. */
+  --color-bg-decorative-purple-bold: #3f7500;
+  --color-border-decorative-purple-bold: #3f7500;
+  --color-bg-decorative-teal-bold: #3f7500;
+  --color-border-decorative-teal-bold: #3f7500;
+}
+
+.watchdesk-green {
+  color: #93d500;
+}
+
+/* The one main action on a page is brand green with navy text (contrast 9:1). */
+[bitButton].tw-bg-bg-brand {
+  --color-bg-brand: #93d500;
+  --color-bg-brand-strong: #82bd00;
+  --color-border-brand: #93d500;
+  --color-border-brand-strong: #82bd00;
+  --color-fg-contrast: #021d49;
+  --color-fg-contrast-strong: #021d49;
+}
+
+/* The page in view: a green bar at the edge of its side-nav entry. */
+#bit-side-nav [data-testid="nav-item-container"]:has([data-fvw] > .tw-font-semibold) {
+  box-shadow: inset 3px 0 0 #93d500;
+}
+
+/* A quiet scrollbar in the side nav, instead of a white one on navy. */
+bit-side-nav #bit-side-nav[data-nav-version="vfo1"] :is([data-nav-column], #bit-side-nav--scroll) {
+  scrollbar-color: rgba(var(--color-white-rgb), 0.25) transparent;
+}
+
+/* The brand panel carries the logo when the window is wide enough to show it. */
+@media (min-width: 768px) {
+  .watchdesk-anon bit-landing-header a {
+    visibility: hidden;
+  }
+}

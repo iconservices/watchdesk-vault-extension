@@ -12,6 +12,7 @@ import { DeviceType } from "@bitwarden/common/enums";
 import { FeatureFlag } from "@bitwarden/common/enums/feature-flag.enum";
 import { ConfigService } from "@bitwarden/common/platform/abstractions/config/config.service";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
+import { MessagingService } from "@bitwarden/common/platform/abstractions/messaging.service";
 import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import { FakeGlobalStateProvider } from "@bitwarden/common/spec";
 import { UserId } from "@bitwarden/common/types/guid";
@@ -188,6 +189,7 @@ describe("DesktopLayoutComponent", () => {
         { provide: CipherArchiveService, useValue: cipherArchiveService },
         { provide: PremiumUpgradePromptService, useValue: premiumUpgradePromptService },
         { provide: PlatformUtilsService, useValue: platformUtilsService },
+        { provide: MessagingService, useValue: mock<MessagingService>() },
         {
           provide: CoachmarkService,
           useValue: {
@@ -274,6 +276,8 @@ describe("DesktopLayoutComponent", () => {
         "myFolders",
         "archiveNoun",
         "trash",
+        "settings",
+        "lockVault",
       ]);
     });
 

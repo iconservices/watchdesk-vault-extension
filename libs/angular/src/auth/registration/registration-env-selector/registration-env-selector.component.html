@@ -1,4 +1,5 @@
-<form [formGroup]="formGroup" *ngIf="!hideEnvSelector">
+<!-- WatchDesk: hidden while there are no regions, because the server is locked to ours. -->
+<form [formGroup]="formGroup" *ngIf="!hideEnvSelector && (availableRegionConfigs$ | async)?.length">
   <bit-form-field>
     <bit-label>{{ "creatingAccountOn" | i18n }}</bit-label>
     <bit-select formControlName="selectedRegion" (closed)="onSelectClosed()">

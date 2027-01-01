@@ -1,6 +1,6 @@
-# WatchDesk Vault browser extension: privacy policy
+# WATCHDESK Vault browser extension: privacy policy
 
-WatchDesk Vault is provided by ICON Solutions Ltd for its staff.
+WATCHDESK Vault is provided by ICON Solutions Ltd for its staff.
 
 **What it handles.** Your account email address, and the logins, passkeys, one-time code secrets, cards, identities and notes you save. The extension reads the address and form fields of pages you visit on your device, to find and fill sign-in forms.
 

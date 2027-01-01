@@ -1,4 +1,4 @@
-# WatchDesk Vault assets
+# WATCHDESK Vault assets
 
 The WatchDesk name and logo belong to ICON. The GPL covers the code, not the right to use them as a brand.
 

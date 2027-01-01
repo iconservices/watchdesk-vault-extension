@@ -8,6 +8,7 @@ import {
   PlatformUtilsService,
 } from "@bitwarden/common/platform/abstractions/platform-utils.service";
 import { watchdeskRewriteUri } from "@bitwarden/common/platform/misc/watchdesk-links";
+import { UPSTREAM_CLIENT_VERSION } from "@bitwarden/common/platform/misc/watchdesk-version";
 
 import { ClipboardWriteMessage } from "../types/clipboard";
 
@@ -82,8 +83,9 @@ export class ElectronPlatformUtilsService implements PlatformUtilsService {
     return ipc.platform.versions.app();
   }
 
-  async getApplicationVersionNumber(): Promise<string> {
-    return (await this.getApplicationVersion()).split(/[+|-]/)[0].trim();
+  // WatchDesk: the server and the SDK need Bitwarden's number, not our own short one.
+  getApplicationVersionNumber(): Promise<string> {
+    return Promise.resolve(UPSTREAM_CLIENT_VERSION);
   }
 
   // Linux and Mac are missing a ui to enter a pin, so this works for two-factor security keys, when always-uv is not active

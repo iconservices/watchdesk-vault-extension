@@ -1,4 +1,12 @@
-import { BrowserWindow, clipboard, dialog, MenuItemConstructorOptions } from "electron";
+import * as path from "path";
+
+import {
+  BrowserWindow,
+  clipboard,
+  dialog,
+  MenuItemConstructorOptions,
+  nativeImage,
+} from "electron";
 
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 
@@ -96,6 +104,10 @@ export class AboutMenu implements IMenubarMenu {
           // not the licence notice pasted into every ticket.
           detail: `${aboutInformation}\n\n${legalNotices}`,
           type: "info",
+          // WatchDesk: our logo instead of Windows' blue "i", at the size of a dialog icon.
+          icon: nativeImage
+            .createFromPath(path.join(__dirname, "images/icon.png"))
+            .resize({ width: 48, height: 48, quality: "best" }),
           noLink: true,
           buttons: [this.localize("ok"), this.localize("copy")],
         });

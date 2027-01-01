@@ -63,6 +63,17 @@ export function resolvePinnedFolderNodes({
   return sortByName(pinnedNodes);
 }
 
+/** Every shared folder of the organization the user can see, as a tree. "My items" is left out. */
+export function sharedFolderNodes(
+  organizationId: OrganizationId,
+  collections: CollectionView[],
+): PinnedFolderNode[] {
+  const shared = collections.filter(
+    (collection) => collection.organizationId === organizationId && !collection.isDefaultCollection,
+  );
+  return sortByName(getNestedCollectionTree([...shared]).map(toPinnedFolderNode));
+}
+
 function toPinnedFolderNode(node: TreeNode<CollectionView>): PinnedFolderNode {
   return {
     id: node.node.id,

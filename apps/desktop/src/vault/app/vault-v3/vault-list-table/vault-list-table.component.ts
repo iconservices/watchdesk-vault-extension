@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from "@angular/core";
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  input,
+  output,
+  signal,
+} from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { switchMap, take } from "rxjs";
 
@@ -21,6 +31,7 @@ import {
   copyPresentation$,
   DEFAULT_COPY_PRESENTATION,
   NewCipherMenuComponent,
+  VaultItemsTableColumn,
   VaultItemsTableComponent,
   VaultItemsTableRowAction,
   VaultScope,
@@ -28,6 +39,18 @@ import {
 } from "@bitwarden/vault";
 
 import { VaultItemEvent } from "../vault-items/vault-item-event";
+
+/**
+ * WatchDesk: the list width, in pixels, below which each column gives way so that names and the
+ * copy buttons stay in view. Opening an item beside the list narrows it a lot.
+ */
+const COLUMN_MIN_WIDTHS: ReadonlyMap<VaultItemsTableColumn, number> = new Map([
+  ["myFolders", 1040],
+  ["vault", 840],
+  ["sharedFolders", 640],
+  ["actions", 360],
+]);
+const NARROW_WIDTH = 640;
 
 @Component({
   selector: "app-vault-list-table",
@@ -60,6 +83,25 @@ export class VaultListTableComponent<C extends CipherViewLike> {
     ),
     { initialValue: false },
   );
+
+  private readonly width = signal(Number.POSITIVE_INFINITY);
+
+  protected readonly narrow = computed(() => this.width() < NARROW_WIDTH);
+
+  protected readonly hiddenColumns = computed(
+    () =>
+      [...COLUMN_MIN_WIDTHS]
+        .filter(([, minWidth]) => this.width() < minWidth)
+        .map(([column]) => column),
+    { equal: (a, b) => a.length === b.length },
+  );
+
+  constructor() {
+    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const observer = new ResizeObserver(([entry]) => this.width.set(entry.contentRect.width));
+    observer.observe(element);
+    inject(DestroyRef).onDestroy(() => observer.disconnect());
+  }
 
   readonly ciphers = input.required<C[]>();
   readonly folders = input<FolderView[]>([]);

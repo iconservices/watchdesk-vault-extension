@@ -103,8 +103,11 @@ if (!fs.existsSync(ebPath)) {
     );
   }
   const publisher = j.win?.signtoolOptions?.publisherName;
-  if (publisher && /bitwarden/i.test(publisher)) {
-    problems.push(`win publisherName is still ${publisher}`);
+  if (publisher !== BRAND.desktop.certificateName) {
+    problems.push(`win publisherName is ${publisher}, expected ${BRAND.desktop.certificateName}`);
+  }
+  if (!String(j.win?.signtoolOptions?.sign).endsWith("watchdesk/scripts/sign-windows.cjs")) {
+    problems.push("the Windows build doesn't use watchdesk/scripts/sign-windows.cjs for signing");
   }
   // The copyright carries both required legal forms, so check it says what it should rather than
   // that it omits "Bitwarden".

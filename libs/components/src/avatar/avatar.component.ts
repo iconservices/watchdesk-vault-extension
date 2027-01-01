@@ -57,7 +57,8 @@ const sizeClasses: Record<AvatarSize, string[]> = {
  */
 export const defaultAvatarColors: Record<AvatarColor, string> = {
   teal: "#007c95",
-  coral: "#c71800",
+  // WatchDesk: slate, because red reads as a warning.
+  coral: "#536383",
   brand: "#0a3272",
   green: "#008236",
   purple: "#8200db",
@@ -70,7 +71,7 @@ export const defaultAvatarColors: Record<AvatarColor, string> = {
  */
 export const defaultAvatarHoverColors: Record<AvatarColor, string> = {
   teal: "#006278",
-  coral: "#a81400",
+  coral: "#3f4b63",
   brand: "#062654",
   green: "#016630",
   purple: "#6e11b0",

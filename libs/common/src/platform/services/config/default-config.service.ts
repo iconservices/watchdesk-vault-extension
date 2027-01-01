@@ -206,7 +206,7 @@ export class DefaultConfigService implements ConfigService {
     return await firstValueFrom(this.getFeatureFlag$(key));
   }
 
-  private resolveFlag<Flag extends FeatureFlag>(
+  protected resolveFlag<Flag extends FeatureFlag>(
     serverConfig: ServerConfig | null,
     overrides: Partial<Record<FeatureFlag, AllowedFeatureFlagTypes>> | null,
     key: Flag,

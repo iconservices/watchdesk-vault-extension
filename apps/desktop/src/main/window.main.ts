@@ -116,7 +116,7 @@ export class WindowMain {
   private enableRendererProcessForceCrashReload = true;
   session: Electron.Session;
 
-  readonly defaultWidth = 950;
+  readonly defaultWidth = 1180;
   readonly defaultHeight = 790;
 
   constructor(

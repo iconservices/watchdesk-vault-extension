@@ -139,7 +139,7 @@
   </vault-empty-vault>
 
   <!-- Name -->
-  <bit-column sortable defaultSort="asc" width="minmax(240px, 480px)">
+  <bit-column sortable defaultSort="asc" [width]="nameColumnWidth()">
     <bit-header-cell>{{ "name" | i18n }}</bit-header-cell>
 
     <bit-cell

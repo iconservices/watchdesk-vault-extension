@@ -1,0 +1,20 @@
+<aside
+  class="tw-hidden md:tw-flex tw-w-2/5 tw-max-w-md tw-shrink-0 tw-flex-col tw-justify-between tw-bg-bg-nav tw-p-10 tw-text-fg-nav"
+>
+  <div>
+    <img src="images/icon.png" alt="" class="tw-size-16 tw-rounded-2xl" />
+    <p class="tw-mb-0 tw-mt-6 tw-text-3xl tw-font-bold tw-leading-tight">
+      WATCHDESK<br /><span class="watchdesk-green">Vault</span>
+    </p>
+  </div>
+  <p class="tw-mb-0 tw-text-xs tw-opacity-80">{{ attribution }}</p>
+</aside>
+<div class="tw-flex tw-min-w-0 tw-flex-1 tw-flex-col">
+  <div class="tw-min-h-0 tw-flex-1 tw-overflow-auto">
+    <ng-container *ngComponentOutlet="wrapper" />
+  </div>
+  <!-- The panel is hidden in a small window, so the credit moves here. -->
+  <p class="md:tw-hidden tw-mb-0 tw-px-4 tw-py-2 tw-text-center tw-text-xs tw-text-muted">
+    {{ attribution }}
+  </p>
+</div>

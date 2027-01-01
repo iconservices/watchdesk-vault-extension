@@ -71,6 +71,10 @@ for (const dir of LOCALE_DIRS) {
   }
 }
 
+// The version people see in the extension and in the browser's extension list: raise it by hand for
+// each release. "version" stays Bitwarden's long number, because browsers only update to a higher
+// one, the Vault server refuses some accounts to clients below 2026.10.1, and the code sends that one.
+const EXTENSION_VERSION_NAME = "1.0.0";
 // The extension id. The desktop app and the Vault server only accept this one.
 const EXT_ID = BRAND.extension?.id || "";
 if (!/^[a-p]{32}$/.test(EXT_ID)) {
@@ -84,6 +88,7 @@ for (const m of ["apps/browser/src/manifest.json", "apps/browser/src/manifest.v3
   const raw = fs.readFileSync(file, "utf8");
   const j = JSON.parse(raw);
   j.short_name = BRAND.shortName;
+  j.version_name = EXTENSION_VERSION_NAME;
   j.author = BRAND.author;
   j.homepage_url = BRAND.homepageUrl;
   for (const k of ["action", "browser_action"]) if (j[k]) j[k].default_title = NAME;
@@ -332,9 +337,14 @@ for (const [from, to] of Object.entries(ASSET_MAP)) {
       //   Intune does not need it.
       // - portable leaves no uninstall entry, which Intune needs to detect the app.
       j.win.target = ["nsis"];
-      // signtoolOptions.sign stays: sign.js no-ops unless ELECTRON_BUILDER_SIGN=1, so unsigned
-      // builds work today and a certificate can be added later without another patch here.
-      if (j.win.signtoolOptions) j.win.signtoolOptions.publisherName = BRAND.author;
+      // Our own signing script instead of upstream's sign.js. It signs only when
+      // WATCHDESK_SIGN_THUMBPRINT is set, so ordinary builds stay unsigned. SHA-256 only: the
+      // default also asks for a SHA-1 signature, which Windows no longer trusts.
+      j.win.signtoolOptions = {
+        sign: "../../watchdesk/scripts/sign-windows.cjs",
+        publisherName: BRAND.desktop.certificateName,
+        signingHashAlgorithms: ["sha256"],
+      };
     }
     // The nsisWeb options carry over to nsis; installer.nsh is brand-neutral.
     if (j.nsisWeb && !j.nsis) {

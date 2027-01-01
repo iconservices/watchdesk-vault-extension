@@ -83,8 +83,8 @@ export class SSOLocalhostCallbackService {
         if (code != null && receivedState != null && this.checkState(receivedState, state)) {
           res.writeHead(200);
           res.end(
-            "<html><head><title>Success | WatchDesk Vault</title></head><body>" +
-              "<h1>Successfully authenticated with WatchDesk Vault</h1>" +
+            "<html><head><title>Success | WATCHDESK Vault</title></head><body>" +
+              "<h1>Successfully authenticated with WATCHDESK Vault</h1>" +
               "<p>You may now close this tab and return to the app.</p>" +
               "</body></html>",
           );
@@ -98,8 +98,8 @@ export class SSOLocalhostCallbackService {
         } else {
           res.writeHead(400);
           res.end(
-            "<html><head><title>Failed | WatchDesk Vault</title></head><body>" +
-              "<h1>Something went wrong logging into WatchDesk Vault</h1>" +
+            "<html><head><title>Failed | WATCHDESK Vault</title></head><body>" +
+              "<h1>Something went wrong logging into WATCHDESK Vault</h1>" +
               "<p>You may now close this tab and return to the app.</p>" +
               "</body></html>",
           );

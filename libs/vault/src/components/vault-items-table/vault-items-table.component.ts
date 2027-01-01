@@ -478,6 +478,14 @@ export class VaultItemsTableComponent<C extends CipherViewLike> {
   /** The host-provided column's ID, checked against the built-in IDs. */
   protected readonly itemColumnKey = itemColumnKey(this.itemColumn);
 
+  /** Columns the host leaves out, for example because its window is too narrow for them. */
+  readonly hiddenColumns = input<readonly VaultItemsTableColumn[]>([]);
+
+  /** Names get more room beside other columns, and all of it once the row actions have given way. */
+  protected readonly nameColumnWidth = computed(() =>
+    this.hiddenColumns().includes("actions") ? "minmax(160px, 1fr)" : "minmax(240px, 480px)",
+  );
+
   /** The configured column set to display. A host-provided column sits before `actions`. */
   protected readonly displayedColumns = signal<VaultItemsTableColumn[]>(
     this.itemColumnKey == null
@@ -522,6 +530,7 @@ export class VaultItemsTableComponent<C extends CipherViewLike> {
     if (this.itemColumnKey != null && !this.itemColumnVisible()) {
       hidden.add(this.itemColumnKey);
     }
+    this.hiddenColumns().forEach((column) => hidden.add(column));
     return this.displayedColumns().filter((column) => !hidden.has(column));
   });
 

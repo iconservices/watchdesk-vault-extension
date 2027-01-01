@@ -319,7 +319,7 @@
   },
   "protocols": [
     {
-      "name": "WatchDesk Vault",
+      "name": "WATCHDESK Vault",
       "schemes": ["bitwarden"]
     }
   ]

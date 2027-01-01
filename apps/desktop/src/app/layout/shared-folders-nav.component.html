@@ -1,0 +1,14 @@
+@for (entry of organizations(); track entry.organization.id) {
+  <bit-nav-section
+    [label]="organizations().length > 1 ? entry.organization.name : ('sharedFolders' | i18n)"
+  >
+    @for (node of entry.nodes; track node.id) {
+      <vault-pinned-nav-node
+        [node]="node"
+        [organization]="entry.organization"
+        [routes]="routes()"
+        [open]="true"
+      />
+    }
+  </bit-nav-section>
+}

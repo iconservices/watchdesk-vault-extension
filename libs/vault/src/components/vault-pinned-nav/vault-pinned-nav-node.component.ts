@@ -41,6 +41,9 @@ export class VaultPinnedNavNodeComponent {
   /** Whether the user pinned this folder itself, rather than it showing only beneath a pinned ancestor. */
   readonly pinned = input(false);
 
+  /** Whether the folders nested beneath this one start out visible. */
+  readonly open = input(false);
+
   /** `undefined` while the organization list is still loading. */
   readonly organization = input<Organization | undefined>(undefined);
 

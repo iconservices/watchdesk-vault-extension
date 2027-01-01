@@ -3,7 +3,8 @@
     <bit-nav-logo [openIcon]="logo" route="." [label]="'passwordManager' | i18n" />
 
     @if (vfo1Foundation()) {
-      <vault-nav-section />
+      <vault-nav-section [foldersListed]="true" />
+      <app-shared-folders-nav />
 
       <bit-nav-section [label]="'tools' | i18n">
         @if (sendEnabled()) {
@@ -23,6 +24,16 @@
 
       <bit-nav-section [label]="'manage' | i18n">
         <vault-manage-nav />
+        <bit-nav-item
+          icon="bwi-cog"
+          [text]="'settings' | i18n"
+          (mainContentClicked)="openSettings()"
+        />
+        <bit-nav-item
+          icon="bwi-lock"
+          [text]="'lockVault' | i18n"
+          (mainContentClicked)="lockVault()"
+        />
       </bit-nav-section>
     } @else {
       <app-vault-filter />

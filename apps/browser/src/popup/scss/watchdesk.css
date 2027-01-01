@@ -1,0 +1,46 @@
+/*
+ * WATCHDESK Vault, browser extension only. Loaded after tailwind.css. Same look as the Windows app
+ * (apps/desktop/src/scss/watchdesk.css): navy frame, one green main button with navy text.
+ */
+
+/* Top bar: brand navy in both themes, on every page. */
+popup-header > header {
+  --color-fg-heading: #ffffff;
+  --color-fg-body: rgba(255, 255, 255, 0.85);
+  --color-fg-brand: #93d500;
+  --color-fg-brand-strong: #ffffff;
+  --color-text-main: 255 255 255;
+  --color-marketing-logo: 255 255 255;
+  --color-bg-hover: rgba(255, 255, 255, 0.12);
+  --color-bg-secondary: rgba(255, 255, 255, 0.1);
+  --color-bg-quaternary: rgba(255, 255, 255, 0.2);
+  --color-border-base: rgba(255, 255, 255, 0.3);
+  --color-border-focus: #93d500;
+  background-color: #021d49 !important;
+  border-color: #021d49 !important;
+  color: #ffffff;
+}
+
+/* Logo: "WATCHDESK" in the text colour, the product name in green. */
+.watchdesk-logo-product {
+  fill: #3f7500;
+}
+.theme_dark .watchdesk-logo-product,
+popup-header > header .watchdesk-logo-product {
+  fill: #93d500;
+}
+
+/* The one main action on a page is brand green with navy text (contrast 9:1). */
+[bitButton].tw-bg-bg-brand {
+  --color-bg-brand: #93d500;
+  --color-bg-brand-strong: #82bd00;
+  --color-border-brand: #93d500;
+  --color-border-brand-strong: #82bd00;
+  --color-fg-contrast: #021d49;
+  --color-fg-contrast-strong: #021d49;
+}
+
+/* The page in view: a green bar over its tab. */
+bit-bottom-navigation button[aria-current="page"] {
+  box-shadow: inset 0 3px 0 -1px #93d500;
+}

@@ -103,6 +103,11 @@ export * from "./services/bulk-delete.service";
 export { VaultNavService } from "./services/vault-nav.service";
 export { DefaultVaultNavService } from "./services/default-vault-nav.service";
 export { VaultNavSectionComponent } from "./components/vault-nav-section/vault-nav-section.component";
+export {
+  type PinnedFolderNode,
+  sharedFolderNodes,
+} from "./components/vault-pinned-nav/pinned-shared-folder-nodes";
+export { VaultPinnedNavNodeComponent } from "./components/vault-pinned-nav/vault-pinned-nav-node.component";
 export { VaultManageNavComponent } from "./components/vault-manage-nav/vault-manage-nav.component";
 export {
   VaultItemDialogComponent,

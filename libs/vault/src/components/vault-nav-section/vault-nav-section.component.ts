@@ -1,5 +1,13 @@
 import { NgComponentOutlet, NgTemplateOutlet } from "@angular/common";
-import { ChangeDetectionStrategy, Component, computed, inject, signal, Type } from "@angular/core";
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  Type,
+} from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { isActive, IsActiveMatchOptions, QueryParamsHandling, Router } from "@angular/router";
 import { switchMap } from "rxjs";
@@ -66,6 +74,12 @@ import { VaultPinnedNavComponent } from "../vault-pinned-nav/vault-pinned-nav.co
 })
 export class VaultNavSectionComponent {
   protected readonly VaultNavItemType = VaultNavItemType;
+
+  /**
+   * Whether the host lists every shared folder in the side nav itself. The Pinned section then has
+   * nothing to add, and Shared folders lights only for its own page.
+   */
+  readonly foldersListed = input(false);
 
   private readonly vaultNavService = inject(VaultNavService);
   private readonly accountService = inject(AccountService);
@@ -211,6 +225,13 @@ export class VaultNavSectionComponent {
     const nav = this.vaultNav();
     return nav != null && isPersonalOnly(nav);
   });
+
+  /** Whether another entry stands for the shared folder in view, so Shared folders stays unlit. */
+  protected sharedFoldersUnlit(vault: VaultNavItemViewModel): boolean {
+    return this.foldersListed()
+      ? this.currentPageRoute() !== this.sharedFoldersRoute(vault)
+      : this.pinnedFolderInView(vault);
+  }
 
   protected organizationId(vault: VaultNavItemViewModel): OrganizationId {
     return vault.id as OrganizationId;

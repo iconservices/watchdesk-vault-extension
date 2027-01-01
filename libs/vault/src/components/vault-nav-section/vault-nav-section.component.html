@@ -91,7 +91,7 @@
             [text]="'sharedFolders' | i18n"
             [route]="sharedFoldersRoute(vault)"
             [queryParamsHandling]="queryParamsHandling(sharedFoldersRoute(vault))"
-            [hideActiveStyles]="pinnedFolderInView(vault)"
+            [hideActiveStyles]="sharedFoldersUnlit(vault)"
             [bitPopoverAnchorFor]="
               coachmark.isStepActive('sharedFolders')
                 ? walkthroughSharedFoldersCoachmark.popover()
@@ -102,10 +102,12 @@
             [closeOnBackdropClick]="false"
             [spotlight]="coachmarkTargets(vault)"
           ></bit-nav-item>
-          <vault-pinned-nav
-            [organizationId]="organizationId(vault)"
-            (folderInViewChange)="setPinnedFolderInView(vault, $event)"
-          />
+          @if (!foldersListed()) {
+            <vault-pinned-nav
+              [organizationId]="organizationId(vault)"
+              (folderInViewChange)="setPinnedFolderInView(vault, $event)"
+            />
+          }
         </bit-nav-group>
       }
     }

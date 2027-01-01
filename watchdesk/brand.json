@@ -1,7 +1,7 @@
 {
-  "productName": "WatchDesk Vault",
-  "shortName": "WatchDesk Vault",
-  "extensionDescription": "WatchDesk Vault for ICON staff: autofill, passkeys and TOTP for vault.watchdesk.biz.",
+  "productName": "WATCHDESK Vault",
+  "shortName": "WATCHDESK Vault",
+  "extensionDescription": "WATCHDESK Vault for ICON staff: autofill, passkeys and TOTP for vault.watchdesk.biz.",
   "author": "ICON Services",
   "serverUrl": "https://vault.watchdesk.biz",
   "homepageUrl": "https://vault.watchdesk.biz",
@@ -16,6 +16,7 @@
     "nativeMessagingHost": "biz.watchdesk.vault",
     "_nativeMessagingHostNote": "Upstream uses com.8bit.bitwarden for the manifest name, the manifest filename and the Windows registry subkey. Two apps sharing one host name fight over one manifest path, so this must differ from Bitwarden's. The extension asks for it by name in desktop-ipc.transport.ts, so both sides are renamed together by rebrand.mjs.",
     "packageName": "watchdesk-vault",
+    "certificateName": "ICON Solutions Ltd",
     "copyright": "Copyright \u00a9 ICON Services. Developed using Bitwarden\u00ae open source software (GPL-3.0)."
   },
   "colors": {
